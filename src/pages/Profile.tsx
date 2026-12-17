@@ -345,7 +345,7 @@ export default function Profile() {
                   <p className="text-sm text-muted-foreground/60 mt-1">The journey of a thousand words begins with a single verse.</p>
                 </div>
               ) : (
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 gap-5">
                   {posts.map((post, index) => (
                     <Link
                       key={post.id}
@@ -353,9 +353,9 @@ export default function Profile() {
                       className="group animate-fade-up"
                       style={{ animationDelay: `${index * 50}ms` }}
                     >
-                      <article className="h-full p-6 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-primary/20 transition-all duration-300">
+                      <article className="card h-full p-6 bg-card/75 backdrop-blur-md border border-white/[0.07] hover:bg-card hover:border-primary/35 shadow-subtle hover:shadow-elevated transition-all duration-300 hover:-translate-y-0.5">
                         <div className="flex items-start gap-4">
-                          <span className="flex-shrink-0 p-2.5 rounded-lg bg-primary/10 text-primary">
+                          <span className="flex-shrink-0 p-2.5 rounded-xl bg-primary/10 border border-primary/20 text-primary">
                             {post.post_type === 'poetry' ? (
                               <Feather className="h-5 w-5" />
                             ) : (
@@ -365,24 +365,24 @@ export default function Profile() {
                           
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-2 flex-wrap">
-                              <h3 className="font-display font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                              <h3 className="font-display text-xl font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">
                                 {post.title}
                               </h3>
                               {post.score && (
-                                <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${
+                                <span className={`badge badge-sm px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
                                   post.score === 'MASTERWORK'
-                                    ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+                                    ? 'bg-amber-500/15 text-amber-300 border border-amber-400/30'
                                     : post.score === 'FEATURED_STANDARD'
-                                    ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'
-                                    : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                                    ? 'bg-indigo-500/15 text-indigo-300 border border-indigo-400/30'
+                                    : 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
                                 }`}>
                                   {post.score.replace(/_/g, ' ')}
                                 </span>
                               )}
                             </div>
                             {post.excerpt && (
-                              <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-                                {post.excerpt}
+                              <p className="font-serif italic text-sm text-muted-foreground line-clamp-2 mb-3">
+                                “{post.excerpt}”
                               </p>
                             )}
                             

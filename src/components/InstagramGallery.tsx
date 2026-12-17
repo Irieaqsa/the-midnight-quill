@@ -43,7 +43,7 @@ export function InstagramGallery() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 max-w-5xl mx-auto">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {highlights.slice(0, 9).map((hl, index) => (
           <a
@@ -51,7 +51,7 @@ export function InstagramGallery() {
             href={hl.linkUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative group block rounded-lg overflow-hidden border border-white/5 bg-card/45 aspect-square hover:border-primary/20 transition-all duration-300"
+            className="card relative group block rounded-2xl overflow-hidden border border-white/[0.07] bg-card/55 aspect-square hover:border-primary/35 shadow-subtle hover:shadow-elevated transition-all duration-300 hover:-translate-y-1"
             style={{ animationDelay: `${index * 50}ms` }}
           >
             {/* Curated Post Image */}
@@ -59,7 +59,7 @@ export function InstagramGallery() {
               <img
                 src={hl.imageUrl}
                 alt={hl.caption || 'Instagram Post'}
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-50 group-hover:opacity-70"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-50 group-hover:opacity-75"
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = 'none';
                 }}
@@ -67,25 +67,25 @@ export function InstagramGallery() {
             )}
 
             {/* Subtle gradient backdrop to ensure text readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent z-10 opacity-80 group-hover:opacity-90 transition-opacity" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-transparent z-10 opacity-85 group-hover:opacity-90 transition-opacity" />
 
             {/* Fallback pattern when image is loading or missing */}
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-950/10 via-background to-rose-950/10 flex items-center justify-center opacity-30">
+            <div className="absolute inset-0 bg-gradient-to-br from-amber-950/15 via-background to-rose-950/15 flex items-center justify-center opacity-40">
               <Instagram className="h-10 w-10 text-muted-foreground/20" />
             </div>
 
             {/* Curated Post Details overlay */}
             <div className="absolute inset-x-0 bottom-0 p-5 z-20 flex flex-col justify-end gap-3 h-full">
               <div className="flex items-center justify-between text-xs text-primary font-semibold tracking-wider uppercase">
-                <span className="flex items-center gap-1">
-                  <Instagram className="h-3.5 w-3.5" />
+                <span className="badge badge-sm h-6 px-2.5 bg-background/60 backdrop-blur-md border border-primary/25 text-primary flex items-center gap-1.5">
+                  <Instagram className="h-3 w-3" />
                   @the_midnight_quilll
                 </span>
-                <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
               
               {hl.caption && (
-                <p className="text-sm text-foreground line-clamp-3 leading-relaxed font-display font-medium">
+                <p className="text-sm text-foreground line-clamp-3 leading-relaxed font-display text-base font-medium">
                   {hl.caption}
                 </p>
               )}
@@ -99,9 +99,9 @@ export function InstagramGallery() {
           href="https://www.instagram.com/the_midnight_quilll/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors duration-200 border border-white/5 bg-white/5 px-4 py-2 rounded-lg"
+          className="cta-secondary inline-flex items-center gap-2 text-sm px-5 py-2.5 rounded-xl"
         >
-          <Instagram className="h-4 w-4" />
+          <Instagram className="h-4 w-4 text-pink-400" />
           View More on Instagram
         </a>
       </div>

@@ -58,35 +58,37 @@ export default function FaqPage() {
           
           {/* Header */}
           <div className="text-center space-y-4">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 border border-primary/20 text-primary mb-2">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 border border-primary/25 text-primary mb-2 shadow-soft">
               <HelpCircle className="h-6 w-6" />
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground">
+            <h1 className="font-display text-4xl sm:text-5xl font-semibold text-foreground tracking-tight">
               Frequently Asked Questions
             </h1>
-            <p className="text-muted-foreground text-sm max-w-sm mx-auto">
+            <p className="font-serif italic text-muted-foreground text-sm sm:text-base max-w-sm mx-auto">
               Everything you need to know about submissions, editorial reviews, and our values.
             </p>
           </div>
 
           {/* Accordion List */}
-          <div className="space-y-4 pt-6">
+          <div className="space-y-3.5 pt-6">
             {faqs.map((faq, index) => {
               const isOpen = openIndex === index;
               return (
                 <div
                   key={index}
-                  className="bg-card border border-white/5 rounded-lg overflow-hidden transition-all duration-200"
+                  className={`card bg-card/75 backdrop-blur-md border rounded-xl overflow-hidden transition-all duration-200 ${
+                    isOpen ? 'border-primary/30 shadow-soft' : 'border-white/[0.07] hover:border-white/15'
+                  }`}
                 >
                   <button
                     onClick={() => toggleFaq(index)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-foreground hover:bg-white/5 transition-colors"
+                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-foreground hover:bg-white/[0.03] transition-colors"
                   >
-                    <span className="font-display text-base leading-snug">{faq.q}</span>
-                    <ChevronDown className={`h-4.5 w-4.5 text-muted-foreground transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                    <span className="font-display text-xl leading-snug">{faq.q}</span>
+                    <ChevronDown className={`h-4 w-4 text-primary transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
-                    <div className="p-5 pt-0 text-sm text-muted-foreground leading-relaxed border-t border-white/5 animate-fade-in">
+                    <div className="p-5 pt-4 text-sm text-muted-foreground leading-relaxed border-t border-white/[0.06] animate-fade-in">
                       {faq.a}
                     </div>
                   )}

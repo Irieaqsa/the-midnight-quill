@@ -33,23 +33,23 @@ export function OurImpact() {
   ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+    <div className="stats stats-vertical md:stats-horizontal w-full max-w-4xl mx-auto bg-card/65 backdrop-blur-md border border-white/[0.07] shadow-elevated rounded-2xl overflow-hidden">
       {stats.map((stat, index) => {
         const Icon = stat.icon;
         return (
           <div
             key={index}
-            className={`p-6 bg-card/60 backdrop-blur-sm rounded-xl border border-white/5 flex flex-col items-center text-center transition-all duration-300 hover:border-white/10 hover:shadow-lg`}
+            className="stat place-items-center py-8 px-6 border-white/[0.06] hover:bg-white/[0.02] transition-colors duration-300"
           >
-            <div className={`p-3 rounded-full mb-4 border ${stat.bg} ${stat.color}`}>
+            <div className={`p-3 rounded-full mb-3 border ${stat.bg} ${stat.color}`}>
               <Icon className="h-5 w-5" />
             </div>
-            <span className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-1">
+            <div className="stat-value font-display text-4xl sm:text-5xl font-bold text-foreground mb-1">
               {stat.value}
-            </span>
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+            </div>
+            <div className="stat-title text-xs font-semibold text-muted-foreground uppercase tracking-widest opacity-100">
               {stat.label}
-            </span>
+            </div>
           </div>
         );
       })}

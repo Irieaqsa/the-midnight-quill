@@ -45,10 +45,10 @@ export function Header() {
       to={to}
       onClick={() => setMobileMenuOpen(false)}
       className={cn(
-        "flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200",
+        "flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg transition-all duration-200",
         isActive(to) 
-          ? "text-primary bg-primary/10" 
-          : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+          ? "text-primary bg-primary/10 ring-1 ring-primary/25 shadow-sm" 
+          : "text-muted-foreground hover:text-foreground hover:bg-white/[0.06]"
       )}
     >
       {Icon && <Icon className="h-4 w-4" />}
@@ -57,16 +57,16 @@ export function Header() {
   );
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-white/5">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/75 backdrop-blur-xl border-b border-white/[0.07] shadow-[0_4px_24px_rgba(0,0,0,0.35)]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 md:h-16">
           {/* Logo - Left */}
           <Link 
             to="/" 
-            className="flex items-center gap-2 group min-w-[80px] text-foreground font-display font-semibold tracking-tight"
+            className="flex items-center gap-2.5 group min-w-[80px] text-foreground font-display font-semibold tracking-tight"
           >
-            <img src="/logo.jpg" alt="TMQ Logo" className="h-6 w-6 rounded-md object-cover border border-white/10" />
-            <span className="text-xl group-hover:text-primary transition-colors duration-200">
+            <img src="/logo.jpg" alt="TMQ Logo" className="h-7 w-7 rounded-md object-cover ring-1 ring-primary/35 shadow-sm group-hover:ring-primary/60 transition-all" />
+            <span className="text-2xl tracking-wide group-hover:text-primary transition-colors duration-200">
               TMQ
             </span>
           </Link>
@@ -103,11 +103,11 @@ export function Header() {
               {/* Search button */}
               <button
                 onClick={() => setSearchOpen(true)}
-                className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-lg transition-smooth ml-2 text-muted-foreground hover:text-foreground bg-white/5 hover:bg-white/10"
+                className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-lg transition-smooth ml-2 text-muted-foreground hover:text-foreground bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.07]"
               >
                 <Search className="h-4 w-4" />
-                <kbd className="hidden lg:inline-flex h-5 select-none items-center gap-1 rounded border border-white/10 bg-white/5 px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
-                  <span className="text-xs">⌘</span>K
+                <kbd className="kbd kbd-xs hidden lg:inline-flex bg-white/[0.06] border-white/15 font-mono text-[10px] text-muted-foreground">
+                  ⌘K
                 </kbd>
               </button>
 

@@ -121,31 +121,35 @@ export default function Feed() {
       />
       <div className="min-h-[calc(100vh-4rem)]">
         {/* Hero */}
-        <section className="py-16 sm:py-20 lg:py-24 border-b border-white/5 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent pointer-events-none" />
+        <section className="py-16 sm:py-20 lg:py-24 border-b border-white/[0.06] relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent pointer-events-none" />
           <div className="container mx-auto px-4 text-center relative">
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium text-foreground mb-5 animate-heading-reveal">
+            <span className="landing-pill mb-5">
+              <BookOpen className="h-3.5 w-3.5 text-primary" />
+              Curated Sanctuary
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-foreground mb-4 animate-heading-reveal tracking-tight">
               The Midnight Archive
             </h1>
-            <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto animate-fade-up">
+            <p className="font-serif italic text-muted-foreground text-base sm:text-lg max-w-xl mx-auto animate-fade-up">
               Explore authentic, human-crafted writings, poetry, prose, and performance scripts.
             </p>
           </div>
         </section>
 
         {/* Filters & Search */}
-        <section className="py-4 border-b border-white/5 bg-background sticky top-14 z-30">
+        <section className="py-4 border-b border-white/[0.07] bg-background/80 backdrop-blur-xl sticky top-14 md:top-16 z-30">
           <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
               
               {/* Category Filter */}
               <div className="flex items-center gap-1.5 flex-wrap">
-                <Filter className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                <Filter className="h-4 w-4 text-primary/75 flex-shrink-0 mr-1" />
                 <Button
                   variant={categoryFilter === 'all' ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => setCategoryFilter('all')}
-                  className="rounded-lg text-xs"
+                  className={categoryFilter === 'all' ? 'cta-primary rounded-lg text-xs h-8' : 'rounded-lg text-xs h-8 hover:bg-white/[0.06]'}
                 >
                   All
                 </Button>
@@ -153,7 +157,7 @@ export default function Feed() {
                   variant={categoryFilter === 'POETRY' ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => setCategoryFilter('POETRY')}
-                  className="gap-1 rounded-lg text-xs"
+                  className={categoryFilter === 'POETRY' ? 'cta-primary gap-1.5 rounded-lg text-xs h-8' : 'gap-1.5 rounded-lg text-xs h-8 hover:bg-white/[0.06]'}
                 >
                   <Feather className="h-3 w-3" />
                   Poetry
@@ -162,7 +166,7 @@ export default function Feed() {
                   variant={categoryFilter === 'PROSE' ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => setCategoryFilter('PROSE')}
-                  className="gap-1 rounded-lg text-xs"
+                  className={categoryFilter === 'PROSE' ? 'cta-primary gap-1.5 rounded-lg text-xs h-8' : 'gap-1.5 rounded-lg text-xs h-8 hover:bg-white/[0.06]'}
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   Prose
@@ -171,7 +175,7 @@ export default function Feed() {
                   variant={categoryFilter === 'SPOKEN_WORD_SCRIPT' ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => setCategoryFilter('SPOKEN_WORD_SCRIPT')}
-                  className="gap-1 rounded-lg text-xs"
+                  className={categoryFilter === 'SPOKEN_WORD_SCRIPT' ? 'cta-primary gap-1.5 rounded-lg text-xs h-8' : 'gap-1.5 rounded-lg text-xs h-8 hover:bg-white/[0.06]'}
                 >
                   <BookMarked className="h-3.5 w-3.5" />
                   Scripts
@@ -180,21 +184,21 @@ export default function Feed() {
                   variant={categoryFilter === 'ESSAY' ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => setCategoryFilter('ESSAY')}
-                  className="gap-1 rounded-lg text-xs"
+                  className={categoryFilter === 'ESSAY' ? 'cta-primary gap-1.5 rounded-lg text-xs h-8' : 'gap-1.5 rounded-lg text-xs h-8 hover:bg-white/[0.06]'}
                 >
                   Essays
                 </Button>
               </div>
 
               {/* Search Bar */}
-              <div className="relative w-full md:w-64">
+              <div className="relative w-full md:w-72">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   type="text"
-                  placeholder="Search archive..."
+                  placeholder="Search titles, verses, or authors..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-9 bg-white/5 border-white/5 text-sm h-9 text-foreground rounded-lg"
+                  className="pl-9 bg-white/[0.04] border-white/10 text-sm h-9 text-foreground rounded-lg focus-visible:ring-primary/40"
                 />
               </div>
 
@@ -204,7 +208,7 @@ export default function Feed() {
             {tagFilter && (
               <div className="mt-3 flex items-center gap-2">
                 <span className="text-xs text-muted-foreground">Active Tag:</span>
-                <Badge variant="secondary" className="gap-1 rounded-full text-xs bg-primary/10 text-primary border-primary/20">
+                <Badge variant="secondary" className="gap-1 rounded-full text-xs bg-primary/10 text-primary border-primary/25">
                   #{tagFilter}
                   <button
                     onClick={clearTagFilter}
@@ -224,9 +228,9 @@ export default function Feed() {
             {isLoading ? (
               <FeedSkeleton />
             ) : pieces.length === 0 ? (
-              <div className="text-center py-16 px-4 bg-card rounded-lg border border-white/5">
-                <BookOpen className="h-10 w-10 text-muted-foreground/50 mx-auto mb-4" />
-                <h3 className="font-display text-lg font-semibold text-foreground mb-1">
+              <div className="card text-center py-16 px-6 bg-card/70 border border-white/[0.07]">
+                <BookOpen className="h-10 w-10 text-primary/40 mx-auto mb-4" />
+                <h3 className="font-display text-2xl font-semibold text-foreground mb-1">
                   Archive empty
                 </h3>
                 <p className="text-sm text-muted-foreground max-w-sm mx-auto">
@@ -234,7 +238,7 @@ export default function Feed() {
                 </p>
               </div>
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 {pieces.map((piece, index) => (
                   <PieceCard key={piece.id} piece={piece} index={index} />
                 ))}

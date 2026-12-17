@@ -16,53 +16,57 @@ export default function AboutPage() {
         <div className="max-w-3xl mx-auto space-y-16">
           
           {/* Hero Manifesto */}
-          <div className="text-center space-y-6 animate-fade-up">
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-foreground">
+          <div className="text-center space-y-5 animate-fade-up">
+            <span className="landing-pill">
+              <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+              Our Philosophy
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-foreground tracking-tight">
               The Manifesto
             </h1>
-            <p className="text-xl text-primary font-display font-medium italic">
-              "We write because we must. Not because an algorithm told us to."
+            <p className="text-xl sm:text-2xl text-primary font-serif font-medium italic">
+              “We write because we must. Not because an algorithm told us to.”
             </p>
-            <div className="w-16 h-[1px] bg-primary/30 mx-auto mt-6" />
+            <div className="divider before:bg-primary/20 after:bg-primary/20 max-w-xs mx-auto text-primary/50 text-xs">✦</div>
           </div>
 
           {/* Core Values */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-up">
-            <div className="p-6 bg-card rounded-lg border border-white/5 space-y-3">
-              <div className="p-2.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 w-fit">
+            <div className="card p-6 bg-card/75 backdrop-blur-md border border-white/[0.07] hover:border-primary/25 transition-all space-y-3">
+              <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 w-fit">
                 <ShieldCheck className="h-5 w-5" />
               </div>
-              <h3 className="font-display text-lg font-semibold text-foreground">Zero-AI Policy</h3>
+              <h3 className="font-display text-2xl font-semibold text-foreground">Zero-AI Policy</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Every line, spacing, and metered verse on TMQ is 100% human-crafted. We strictly forbid any generative AI text, metaphor suggestions, or automated rephrasing.
               </p>
             </div>
 
-            <div className="p-6 bg-card rounded-lg border border-white/5 space-y-3">
-              <div className="p-2.5 rounded-full bg-pink-500/10 text-pink-400 border border-pink-500/20 w-fit">
+            <div className="card p-6 bg-card/75 backdrop-blur-md border border-white/[0.07] hover:border-primary/25 transition-all space-y-3">
+              <div className="p-2.5 rounded-xl bg-pink-500/10 text-pink-400 border border-pink-500/20 w-fit">
                 <Heart className="h-5 w-5" />
               </div>
-              <h3 className="font-display text-lg font-semibold text-foreground">Raw Expression</h3>
+              <h3 className="font-display text-2xl font-semibold text-foreground">Raw Expression</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 We value raw emotions and unfiltered human experiences. Art doesn't need to be perfect or machine-optimized; it needs to be honest.
               </p>
             </div>
 
-            <div className="p-6 bg-card rounded-lg border border-white/5 space-y-3">
-              <div className="p-2.5 rounded-full bg-primary/10 text-primary border border-primary/20 w-fit">
+            <div className="card p-6 bg-card/75 backdrop-blur-md border border-white/[0.07] hover:border-primary/25 transition-all space-y-3">
+              <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/25 w-fit">
                 <Users className="h-5 w-5" />
               </div>
-              <h3 className="font-display text-lg font-semibold text-foreground">Active Roster</h3>
+              <h3 className="font-display text-2xl font-semibold text-foreground">Active Roster</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 What started as a small Bhubaneswar circle in July 2025 has grown into a community of 29 dedicated members across writing, design, and performance.
               </p>
             </div>
 
-            <div className="p-6 bg-card rounded-lg border border-white/5 space-y-3">
-              <div className="p-2.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 w-fit">
+            <div className="card p-6 bg-card/75 backdrop-blur-md border border-white/[0.07] hover:border-primary/25 transition-all space-y-3">
+              <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 w-fit">
                 <Compass className="h-5 w-5" />
               </div>
-              <h3 className="font-display text-lg font-semibold text-foreground">The Spoken Word</h3>
+              <h3 className="font-display text-2xl font-semibold text-foreground">The Spoken Word</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Through our audio podcast, "The Road Which Is Taken", we bring scripts and poetry to life, maintaining a legacy of traditional performance recitation.
               </p>
@@ -70,9 +74,9 @@ export default function AboutPage() {
           </div>
 
           {/* Founding Story */}
-          <div className="p-8 bg-card rounded-lg border border-white/5 space-y-6 animate-fade-up">
-            <h2 className="font-display text-2xl font-bold text-foreground">Our Story</h2>
-            <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
+          <div className="card p-8 sm:p-10 bg-card/75 backdrop-blur-md border border-white/[0.08] space-y-6 animate-fade-up shadow-soft">
+            <h2 className="font-display text-3xl font-semibold text-foreground">Our Story</h2>
+            <div className="space-y-4 font-serif text-base text-muted-foreground leading-relaxed">
               <p>
                 In July 2025, three friends—Imran Ali, Ritashree Das, and Shagnik Bhattacharya—gathered in Bhubaneswar with a shared frustration. The internet was becoming flooded with synthetic, machine-generated poetry. Meters were technically perfect, metaphors were mathematically optimized, but the soul was missing.
               </p>
@@ -92,7 +96,7 @@ export default function AboutPage() {
               Register an account, sign our Zero-AI declaration, and send your piece to the editors.
             </p>
             <div className="flex justify-center gap-3">
-              <Button asChild variant="outline">
+              <Button asChild variant="outline" className="cta-secondary">
                 <Link to="/feed">Browse Archive</Link>
               </Button>
               <Button asChild className="cta-primary">

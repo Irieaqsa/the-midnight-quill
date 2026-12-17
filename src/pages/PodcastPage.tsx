@@ -58,13 +58,13 @@ export default function PodcastPage() {
           
           {/* Header */}
           <div className="text-center space-y-4 animate-fade-up">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 border border-primary/20 text-primary mb-2">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 border border-primary/25 text-primary mb-2 shadow-soft">
               <Headphones className="h-6 w-6" />
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-foreground">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-foreground tracking-tight">
               The Road Which Is Taken
             </h1>
-            <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+            <p className="font-serif italic text-muted-foreground text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
               The official podcast of The Midnight Quill. An auditory journey into raw voices, spoken-word recitations, and unfiltered conversations about poetry and survival.
             </p>
           </div>
@@ -75,30 +75,30 @@ export default function PodcastPage() {
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
           ) : episodes.length === 0 ? (
-            <div className="text-center py-16 bg-card rounded-lg border border-white/5 text-muted-foreground">
+            <div className="card text-center py-16 bg-card/70 border border-white/[0.07] text-muted-foreground">
               No podcast episodes published yet. Tune in soon!
             </div>
           ) : (
-            <div className="space-y-8">
+            <div className="space-y-6">
               {episodes.map((ep, index) => {
                 const embedUrl = getEmbedUrl(ep.spotifyUrl);
                 return (
                   <div
                     key={ep.id}
-                    className="p-6 bg-card rounded-lg border border-white/5 hover:border-primary/10 transition-all duration-300 space-y-5 animate-fade-up"
+                    className="card p-6 sm:p-7 bg-card/75 backdrop-blur-md border border-white/[0.07] hover:border-primary/25 shadow-subtle hover:shadow-elevated transition-all duration-300 space-y-5 animate-fade-up"
                     style={{ animationDelay: `${index * 50}ms` }}
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <span className="flex items-center gap-1 text-xs text-primary font-semibold tracking-wider uppercase mb-1">
+                        <span className="badge badge-sm h-6 px-2.5 gap-1.5 bg-primary/15 text-primary border border-primary/25 text-[10px] font-semibold tracking-wider uppercase mb-2">
                           <Play className="h-3 w-3 fill-current" />
                           Featured Episode
                         </span>
-                        <h2 className="font-display text-xl sm:text-2xl font-semibold text-foreground">
+                        <h2 className="font-display text-2xl sm:text-3xl font-semibold text-foreground">
                           {ep.title}
                         </h2>
-                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
-                          <Calendar className="h-3.5 w-3.5" />
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1.5">
+                          <Calendar className="h-3.5 w-3.5 text-primary/70" />
                           <span>Released {new Date(ep.publishedAt).toLocaleDateString()}</span>
                         </div>
                       </div>

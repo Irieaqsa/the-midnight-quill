@@ -15,20 +15,25 @@ export default {
   	extend: {
   		fontFamily: {
   			display: [
-  				'Inter',
-  				'sans-serif'
+  				'Cormorant Garamond',
+  				'Lora',
+  				'Georgia',
+  				'serif'
   			],
   			body: [
   				'Inter',
+  				'system-ui',
   				'sans-serif'
   			],
   			sans: [
   				'Inter',
+  				'system-ui',
   				'sans-serif'
   			],
   			serif: [
-  				'Inter',
-  				'sans-serif'
+  				'Lora',
+  				'Georgia',
+  				'serif'
   			],
   			mono: [
   				'JetBrains Mono',
@@ -253,5 +258,37 @@ export default {
   		}
   	}
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [require("tailwindcss-animate"), require("daisyui")],
+  daisyui: {
+    themes: [
+      {
+        midnight: {
+          primary: "#e5c17d",
+          "primary-content": "#12100c",
+          secondary: "#a5b4fc",
+          "secondary-content": "#0f1021",
+          accent: "#e27d60",
+          "accent-content": "#1a0c08",
+          neutral: "#161922",
+          "neutral-content": "#e5e7eb",
+          "base-100": "#0a0c11",
+          "base-200": "#11141d",
+          "base-300": "#1a1e2b",
+          "base-content": "#f5f2eb",
+          info: "#60a5fa",
+          success: "#34d399",
+          warning: "#fbbf24",
+          error: "#f87171",
+          "--rounded-box": "0.875rem",
+          "--rounded-btn": "0.5rem",
+          "--rounded-badge": "9999px",
+        },
+      },
+    ],
+    darkTheme: "midnight",
+    base: false,
+    styled: true,
+    utils: true,
+    logs: false,
+  },
 } satisfies Config;

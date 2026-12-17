@@ -56,32 +56,34 @@ export function SubstackFeed() {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
       {items.map((item, index) => (
         <a
           key={index}
           href={item.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="p-5 bg-card rounded-lg border border-white/5 hover:border-primary/20 transition-all duration-300 flex flex-col justify-between group"
+          className="card bg-card/75 backdrop-blur-md border border-white/[0.07] hover:border-primary/35 shadow-subtle hover:shadow-elevated transition-all duration-300 hover:-translate-y-1 group"
         >
-          <div className="space-y-3">
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-primary">
-              Substack Article
-            </span>
-            <h4 className="font-display text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
-              {item.title}
-            </h4>
-            <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
-              {item.excerpt.replace(/<[^>]*>/g, '')}
-            </p>
-          </div>
-          <div className="flex items-center justify-between border-t border-white/5 mt-4 pt-3 text-[11px] text-muted-foreground">
-            <span>By {item.author}</span>
-            <span className="flex items-center gap-1 group-hover:text-foreground transition-colors">
-              {formatDate(item.pubDate)}
-              <ArrowUpRight className="h-3 w-3" />
-            </span>
+          <div className="card-body p-6 justify-between gap-4">
+            <div className="space-y-3">
+              <span className="badge badge-sm h-6 px-2.5 bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[10px] uppercase tracking-wider font-semibold">
+                Substack Essay
+              </span>
+              <h4 className="font-display text-xl font-semibold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
+                {item.title}
+              </h4>
+              <p className="font-serif text-xs text-muted-foreground leading-relaxed line-clamp-3">
+                {item.excerpt.replace(/<[^>]*>/g, '')}
+              </p>
+            </div>
+            <div className="flex items-center justify-between border-t border-white/[0.06] pt-3 text-[11px] text-muted-foreground">
+              <span className="font-medium">By {item.author}</span>
+              <span className="flex items-center gap-1 group-hover:text-primary transition-colors">
+                {formatDate(item.pubDate)}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
           </div>
         </a>
       ))}

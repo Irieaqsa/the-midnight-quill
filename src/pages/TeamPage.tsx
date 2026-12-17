@@ -45,10 +45,14 @@ export default function TeamPage() {
           
           {/* Header */}
           <div className="text-center space-y-4 animate-fade-up">
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-foreground">
+            <span className="landing-pill">
+              <Star className="h-3.5 w-3.5 text-primary" />
+              Collective Voices
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-foreground tracking-tight">
               The Midnight Roster
             </h1>
-            <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+            <p className="font-serif italic text-muted-foreground text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
               Meet the writers, performers, crafters, and artists who shape the creative ecosystem of The Midnight Quill.
             </p>
           </div>
@@ -59,7 +63,7 @@ export default function TeamPage() {
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
           ) : team.length === 0 ? (
-            <div className="text-center py-16 bg-card rounded-lg border border-white/5 text-muted-foreground">
+            <div className="card text-center py-16 bg-card/70 border border-white/[0.07] text-muted-foreground">
               No team members listed in the database.
             </div>
           ) : (
@@ -69,13 +73,13 @@ export default function TeamPage() {
                 return (
                   <div
                     key={member.id}
-                    className={`p-6 bg-card/60 backdrop-blur-sm rounded-xl border transition-all duration-300 hover:-translate-y-1 flex flex-col items-center text-center gap-4 ${
-                      isCore ? 'border-primary/25 bg-primary/5' : 'border-white/5'
+                    className={`card p-6 bg-card/75 backdrop-blur-md border transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated flex flex-col items-center text-center gap-4 ${
+                      isCore ? 'border-primary/30 bg-primary/[0.04]' : 'border-white/[0.07] hover:border-primary/25'
                     } animate-fade-up`}
                     style={{ animationDelay: `${index * 30}ms` }}
                   >
                     {/* Avatar */}
-                    <div className="relative w-20 h-20 rounded-full overflow-hidden bg-secondary flex items-center justify-center border-2 border-white/10 flex-shrink-0">
+                    <div className={`relative w-20 h-20 rounded-full overflow-hidden bg-secondary flex items-center justify-center ring-2 flex-shrink-0 ${isCore ? 'ring-primary/45' : 'ring-white/10'}`}>
                       {member.avatarUrl ? (
                         <img
                           src={member.avatarUrl}
@@ -93,19 +97,19 @@ export default function TeamPage() {
                     </div>
 
                     {/* Roster details */}
-                    <div className="space-y-1 min-w-0 w-full">
-                      <h3 className="font-display text-lg font-semibold text-foreground flex items-center justify-center gap-1.5 truncate">
+                    <div className="space-y-1.5 min-w-0 w-full">
+                      <h3 className="font-display text-xl font-semibold text-foreground flex items-center justify-center gap-1.5 truncate">
                         {member.name}
-                        {isCore && <Star className="h-4.5 w-4.5 text-primary fill-current flex-shrink-0" />}
+                        {isCore && <Star className="h-4 w-4 text-primary fill-current flex-shrink-0" />}
                       </h3>
-                      <p className="text-xs text-primary font-semibold tracking-wider uppercase truncate">
+                      <p className="badge badge-sm h-6 px-2.5 bg-primary/10 text-primary border border-primary/20 text-[10px] font-semibold tracking-wider uppercase truncate max-w-full">
                         {member.role}
                       </p>
                     </div>
 
                     {member.bio && (
-                      <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3 italic pt-2 border-t border-white/5 w-full">
-                        "{member.bio}"
+                      <p className="font-serif text-xs text-muted-foreground leading-relaxed line-clamp-3 italic pt-3 border-t border-white/[0.06] w-full">
+                        “{member.bio}”
                       </p>
                     )}
                   </div>

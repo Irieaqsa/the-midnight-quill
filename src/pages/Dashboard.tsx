@@ -196,7 +196,7 @@ export default function Dashboard() {
             <div className="flex items-center gap-4 mt-3 text-sm text-muted-foreground">
               <span>Account Role: <strong className="text-primary">{user.role}</strong></span>
               {user.role !== 'MEMBER' && (
-                <Link to="/admin" className="text-sm text-primary hover:underline font-semibold ml-2">
+                <Link to="/admin/submissions" className="text-sm text-primary hover:underline font-semibold ml-2">
                   → Go to Editor Moderation Panel
                 </Link>
               )}
@@ -204,15 +204,15 @@ export default function Dashboard() {
           </div>
 
           {/* Quick Actions */}
-          <div className="grid sm:grid-cols-2 gap-4 mb-12">
+          <div className="grid sm:grid-cols-2 gap-5 mb-12">
             <Link 
               to="/write"
-              className="group p-6 bg-card rounded-lg border border-white/5 hover:border-primary/30 hover:shadow-soft transition-smooth text-left animate-fade-up"
+              className="card group p-6 bg-card/75 backdrop-blur-md border border-white/[0.07] hover:border-primary/35 hover:shadow-elevated transition-smooth text-left animate-fade-up"
             >
-              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary mb-4 group-hover:bg-primary/10 transition-base">
+              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 mb-4 group-hover:bg-primary/20 transition-base">
                 <PenLine className="h-5 w-5 text-primary" />
               </div>
-              <h3 className="font-display text-lg font-semibold text-foreground mb-1">
+              <h3 className="font-display text-2xl font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
                 New Submission
               </h3>
               <p className="text-sm text-muted-foreground">
@@ -220,11 +220,11 @@ export default function Dashboard() {
               </p>
             </Link>
 
-            <div className="group p-6 bg-card rounded-lg border border-white/5 animate-fade-up">
-              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary mb-4">
+            <div className="card group p-6 bg-card/75 backdrop-blur-md border border-white/[0.07] animate-fade-up">
+              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-secondary border border-white/[0.08] mb-4">
                 <BookOpen className="h-5 w-5 text-primary" />
               </div>
-              <h3 className="font-display text-lg font-semibold text-foreground mb-1">
+              <h3 className="font-display text-2xl font-semibold text-foreground mb-1">
                 My Submissions
               </h3>
               <p className="text-sm text-muted-foreground">
@@ -265,7 +265,7 @@ export default function Dashboard() {
                 {submissions.map((sub) => (
                   <div
                     key={sub.id}
-                    className="p-5 bg-card rounded-lg border border-white/5 hover:border-white/10 transition-smooth flex flex-col gap-3"
+                    className="card p-6 bg-card/75 backdrop-blur-md border border-white/[0.07] hover:border-primary/25 transition-smooth flex flex-col gap-3 shadow-subtle"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">

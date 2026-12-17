@@ -167,70 +167,73 @@ export default function Post() {
       
       <article className="min-h-[calc(100vh-4rem)]">
         {/* Back navigation */}
-        <div className="border-b border-white/5 bg-background/95 backdrop-blur-sm sticky top-14 z-30">
-          <div className="container mx-auto px-4 py-3">
-            <Button variant="ghost" size="sm" asChild className="gap-2">
+        <div className="border-b border-white/[0.06] bg-background/85 backdrop-blur-xl sticky top-14 md:top-16 z-30">
+          <div className="container mx-auto px-4 py-3 flex items-center justify-between max-w-4xl">
+            <Button variant="ghost" size="sm" asChild className="gap-2 hover:bg-white/[0.06]">
               <Link to="/feed">
                 <ArrowLeft className="h-4 w-4" />
                 Back to Archive
               </Link>
             </Button>
+            <span className="text-[11px] uppercase tracking-widest text-muted-foreground hidden sm:inline">
+              {submission.category.replace(/_/g, ' ')}
+            </span>
           </div>
         </div>
 
         {/* Header */}
-        <header className="py-12 sm:py-16 border-b border-white/5">
+        <header className="py-12 sm:py-16 border-b border-white/[0.06] bg-gradient-to-b from-primary/[0.04] to-transparent">
           <div className="container mx-auto px-4 max-w-3xl">
             <div className="animate-fade-up space-y-6">
               
               {/* Category & Tags Row */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider">
+                <span className="badge badge-sm h-7 px-3 gap-1.5 bg-primary/15 text-primary border border-primary/25 text-xs font-semibold uppercase tracking-wider">
                   {getCategoryIcon(submission.category)}
                   {submission.category.replace(/_/g, ' ')}
                 </span>
                 {submission.score && (
-                  <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
+                  <span className={`badge badge-sm h-7 px-3 text-xs font-bold uppercase tracking-wider ${
                     submission.score === 'MASTERWORK'
-                      ? 'bg-amber-500/10 text-amber-400 border border-amber-500/25'
+                      ? 'bg-amber-500/15 text-amber-300 border border-amber-400/30'
                       : submission.score === 'FEATURED_STANDARD'
-                      ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/25'
-                      : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/25'
+                      ? 'bg-indigo-500/15 text-indigo-300 border border-indigo-400/30'
+                      : 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
                   }`}>
                     {submission.score.replace(/_/g, ' ')}
                   </span>
                 )}
                 {submission.tags && submission.tags.map((t) => (
-                  <span key={t.tag.name} className="px-2.5 py-0.5 rounded-full bg-secondary text-secondary-foreground text-xs">
+                  <span key={t.tag.name} className="badge badge-ghost badge-sm h-6 px-2.5 bg-white/[0.05] border border-white/[0.08] text-secondary-foreground text-xs">
                     #{t.tag.name}
                   </span>
                 ))}
               </div>
 
               {/* Title */}
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
+              <h1 className="font-display text-4xl sm:text-5xl md:text-[3.5rem] font-semibold text-foreground leading-[1.1] tracking-tight">
                 {submission.title}
               </h1>
 
               {/* Excerpt */}
               {submission.excerpt && (
-                <p className="text-lg sm:text-xl text-muted-foreground italic leading-relaxed border-l-2 border-primary/30 pl-4">
-                  "{submission.excerpt}"
+                <p className="font-serif text-lg sm:text-xl text-muted-foreground italic leading-relaxed border-l-2 border-primary/40 pl-4">
+                  “{submission.excerpt}”
                 </p>
               )}
 
               {/* Author & Meta Row */}
               <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground pt-2">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center overflow-hidden">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-full bg-secondary ring-1 ring-primary/25 flex items-center justify-center overflow-hidden">
                     {submission.author.avatarUrl ? (
                       <img 
                         src={submission.author.avatarUrl} 
                         alt={submission.author.name}
-                        className="w-8 h-8 rounded-full object-cover"
+                        className="w-9 h-9 rounded-full object-cover"
                       />
                     ) : (
-                      <User className="h-4 w-4 text-muted-foreground" />
+                      <User className="h-4 w-4 text-primary" />
                     )}
                   </div>
                   <Link to={`/author/${submission.author.id}`} className="font-semibold text-foreground text-sm hover:text-primary transition-colors">
@@ -238,10 +241,10 @@ export default function Post() {
                   </Link>
                 </div>
 
-                <span className="text-white/10">·</span>
+                <span className="text-white/20">·</span>
 
                 <div className="flex items-center gap-1.5">
-                  <Calendar className="h-4 w-4" />
+                  <Calendar className="h-4 w-4 text-primary/70" />
                   <time dateTime={submission.publishedAt || submission.createdAt}>
                     {formatDate(submission.publishedAt || submission.createdAt)}
                   </time>
@@ -253,11 +256,11 @@ export default function Post() {
         </header>
 
         {/* Content body */}
-        <div className="py-12 sm:py-16 border-b border-white/5">
+        <div className="py-12 sm:py-16 border-b border-white/[0.06]">
           <div className="container mx-auto px-4 max-w-3xl">
             <div 
-              className={`prose prose-invert prose-lg max-w-none font-serif text-foreground leading-relaxed whitespace-pre-wrap ${
-                submission.category === 'POETRY' ? 'italic text-center font-display text-xl sm:text-2xl space-y-2' : ''
+              className={`prose prose-invert prose-lg max-w-none font-serif text-foreground/95 leading-relaxed whitespace-pre-wrap ${
+                submission.category === 'POETRY' ? 'italic text-center font-display text-2xl sm:text-[1.7rem] leading-[2] space-y-2' : ''
               }`}
               dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(submission.body) }}
             />
@@ -265,27 +268,30 @@ export default function Post() {
         </div>
 
         {/* Author Bio Section */}
-        <div className="py-12 bg-card/20">
+        <div className="py-12 bg-card-alt/40">
           <div className="container mx-auto px-4 max-w-3xl">
-            <div className="flex items-start gap-4 p-4 rounded-xl bg-card border border-white/5">
-              <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center overflow-hidden flex-shrink-0">
-                {submission.author.avatarUrl ? (
-                  <img 
-                    src={submission.author.avatarUrl} 
-                    alt={submission.author.name}
-                    className="w-12 h-12 rounded-full object-cover"
-                  />
-                ) : (
-                  <User className="h-5 w-5 text-muted-foreground" />
-                )}
-              </div>
-              <div>
-                <h3 className="font-display text-lg font-semibold text-foreground mb-1">
-                  About <Link to={`/author/${submission.author.id}`} className="hover:text-primary transition-colors">{submission.author.name}</Link>
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {submission.author.bio || 'Core member of The Midnight Quill writing community.'}
-                </p>
+            <div className="card bg-card/80 backdrop-blur-md border border-white/[0.08] shadow-soft">
+              <div className="card-body p-6 flex-row items-start gap-4">
+                <div className="w-14 h-14 rounded-full bg-secondary ring-1 ring-primary/25 flex items-center justify-center overflow-hidden flex-shrink-0">
+                  {submission.author.avatarUrl ? (
+                    <img 
+                      src={submission.author.avatarUrl} 
+                      alt={submission.author.name}
+                      className="w-14 h-14 rounded-full object-cover"
+                    />
+                  ) : (
+                    <User className="h-6 w-6 text-primary" />
+                  )}
+                </div>
+                <div>
+                  <span className="text-[10px] uppercase tracking-widest text-primary/80 font-semibold block mb-0.5">Author</span>
+                  <h3 className="font-display text-2xl font-semibold text-foreground mb-1">
+                    <Link to={`/author/${submission.author.id}`} className="hover:text-primary transition-colors">{submission.author.name}</Link>
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {submission.author.bio || 'Core member of The Midnight Quill writing community.'}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
