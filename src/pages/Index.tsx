@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Rellax from 'rellax';
 import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/SEOHead';
 import { useAuth } from '@/contexts/AuthContext';
@@ -8,6 +9,7 @@ import { PenLine, BookOpen, ArrowRight, Sparkles, Users, Feather, Quote, Calenda
 import { OurImpact } from '@/components/OurImpact';
 import { SubstackFeed } from '@/components/SubstackFeed';
 import { InstagramGallery } from '@/components/InstagramGallery';
+import { SanctuaryStory } from '@/components/SanctuaryStory';
 
 interface PoemOfDay {
   id: string;
@@ -42,6 +44,21 @@ export default function Index() {
     fetchPoemOfDay();
   }, []);
 
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const rellax = new Rellax('.tmq-rellax', {
+      center: false,
+      vertical: true,
+      horizontal: false,
+    });
+
+    return () => {
+      rellax.destroy();
+    };
+  }, []);
+
   const poemPreview = poemOfDay
     ? (poemOfDay.excerpt || poemOfDay.body.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220))
     : '';
@@ -52,9 +69,9 @@ export default function Index() {
       <div className="landing-page min-h-[calc(100vh-4rem)] flex flex-col">
         {/* Hero Section */}
         <section className="hero relative flex-1 flex items-center justify-center px-4 py-20 sm:py-28 overflow-hidden">
-          {/* Ambient radial orbs */}
-          <div className="absolute top-1/4 left-1/5 w-96 h-96 bg-primary/20 rounded-full blur-3xl opacity-25 animate-float pointer-events-none" />
-          <div className="absolute bottom-1/4 right-1/5 w-80 h-80 bg-rose-500/15 rounded-full blur-3xl opacity-20 animate-float pointer-events-none" style={{ animationDelay: '2s' }} />
+          {/* Ambient radial parallax orbs (Rellax) */}
+          <div className="tmq-rellax absolute top-1/4 left-1/5 w-96 h-96 bg-primary/20 rounded-full blur-3xl opacity-25 pointer-events-none" data-rellax-speed="-3" />
+          <div className="tmq-rellax absolute bottom-1/4 right-1/5 w-80 h-80 bg-rose-500/15 rounded-full blur-3xl opacity-20 pointer-events-none" data-rellax-speed="2" />
 
           <div className="hero-content relative max-w-4xl mx-auto text-center z-10 flex-col p-0">
             {/* Pill Badges */}
@@ -175,7 +192,7 @@ export default function Index() {
           <div className="container relative mx-auto px-4 z-10">
             <div className="grid sm:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
               {/* Feature 1 */}
-              <div className="landing-feature-card animate-fade-up" style={{ animationDelay: '100ms' }}>
+              <div className="landing-feature-card" data-aos="fade-up" data-aos-delay="0">
                 <div className="landing-feature-icon">
                   <PenLine className="h-5 w-5" />
                 </div>
@@ -188,7 +205,7 @@ export default function Index() {
               </div>
 
               {/* Feature 2 */}
-              <div className="landing-feature-card animate-fade-up" style={{ animationDelay: '200ms' }}>
+              <div className="landing-feature-card" data-aos="fade-up" data-aos-delay="120">
                 <div className="landing-feature-icon">
                   <BookOpen className="h-5 w-5" />
                 </div>
@@ -201,7 +218,7 @@ export default function Index() {
               </div>
 
               {/* Feature 3 */}
-              <div className="landing-feature-card animate-fade-up" style={{ animationDelay: '300ms' }}>
+              <div className="landing-feature-card" data-aos="fade-up" data-aos-delay="240">
                 <div className="landing-feature-icon">
                   <Sparkles className="h-5 w-5" />
                 </div>
@@ -216,45 +233,58 @@ export default function Index() {
           </div>
         </section>
 
+        {/* Scrollama Scrollytelling Chapter Section */}
+        <section className="relative py-20 sm:py-28 border-t border-white/[0.06] bg-card-alt/30">
+          <div className="container relative mx-auto px-4 z-10">
+            <SanctuaryStory />
+          </div>
+        </section>
+
         {/* Our Impact Section */}
         <section className="relative py-20 border-t border-white/[0.06] bg-card-alt/40">
           <div className="container relative mx-auto px-4 z-10">
-            <div className="text-center mb-12 animate-fade-up">
+            <div className="text-center mb-12" data-aos="fade-up">
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary/80 block mb-2">Community Pulse</span>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-foreground mb-3">Our Impact</h2>
               <p className="text-muted-foreground text-sm max-w-md mx-auto">
                 A growing circle of creative individuals working together to celebrate the spoken and written word.
               </p>
             </div>
-            <OurImpact />
+            <div data-aos="fade-up" data-aos-delay="100">
+              <OurImpact />
+            </div>
           </div>
         </section>
 
         {/* Substack Feed Section */}
         <section className="relative py-20 border-t border-white/[0.06]">
           <div className="container relative mx-auto px-4 z-10">
-            <div className="text-center mb-12 animate-fade-up">
+            <div className="text-center mb-12" data-aos="fade-up">
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary/80 block mb-2">Weekly Dispatch</span>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-foreground mb-3">From the Substack</h2>
               <p className="text-muted-foreground text-sm max-w-md mx-auto">
                 Dive deeper with weekly essays, member highlights, and featured prompts.
               </p>
             </div>
-            <SubstackFeed />
+            <div data-aos="fade-up" data-aos-delay="100">
+              <SubstackFeed />
+            </div>
           </div>
         </section>
 
         {/* Instagram Highlights Section */}
         <section className="relative py-20 border-t border-white/[0.06] bg-card-alt/40">
           <div className="container relative mx-auto px-4 z-10">
-            <div className="text-center mb-12 animate-fade-up">
+            <div className="text-center mb-12" data-aos="fade-up">
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary/80 block mb-2">Visual Verses</span>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-foreground mb-3">Curated Highlights</h2>
               <p className="text-muted-foreground text-sm max-w-md mx-auto">
                 Artistic verses, quotes, and visual reels from our active Instagram feed.
               </p>
             </div>
-            <InstagramGallery />
+            <div data-aos="fade-up" data-aos-delay="100">
+              <InstagramGallery />
+            </div>
           </div>
         </section>
 
